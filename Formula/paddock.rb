@@ -1,10 +1,10 @@
 class Paddock < Formula
   desc "Which LLMs fit your Apple Silicon Mac, how fast, and how to run them"
   homepage "https://github.com/MaximeDeconinck/paddock"
-  version "0.1.0"
+  version "0.2.0"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/MaximeDeconinck/paddock/releases/download/v0.1.0/paddock-aarch64-apple-darwin.tar.xz"
-    sha256 "0aa8c2a9ef70aaacff6d14148529ab97209a9621a1c11fe842fe8c47c17178a6"
+    url "https://github.com/MaximeDeconinck/paddock/releases/download/v0.2.0/paddock-aarch64-apple-darwin.tar.xz"
+    sha256 "228d05d45862aaf3953867bc70dcef5bf6d001ac56a13c213d9ba90c515f6cae"
   end
   license "Apache-2.0"
 
@@ -28,7 +28,9 @@ class Paddock < Formula
   end
 
   def install
-    bin.install "paddock" if OS.mac? && Hardware::CPU.arm?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "paddock"
+    end
 
     install_binary_aliases!
 
